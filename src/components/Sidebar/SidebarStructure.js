@@ -181,7 +181,16 @@ const structure = [
   {
     id: 23,
     label: "Add section",
-    icon: <AddSection />
+    icon: <AddSection />,
+    click: function(event, ...rest) {
+      const name = "addSectionClick";
+      rest.forEach(c => {
+        if (c.name === name) {
+          return c(event);
+        }
+        return false;
+      });
+    }
   },
   { id: 24, type: "divider" },
   { id: 25, type: "margin" },
@@ -190,7 +199,15 @@ const structure = [
     id: 27,
     label: "Chat",
     icon: <Chat />,
-    click: AddASection
+    click: function(event, ...rest) {
+      const name = "chatSetOpen";
+      rest.forEach(c => {
+        if (c.name === name) {
+          return c(event);
+        }
+        return false;
+      });
+    }
   }
 ];
 
@@ -200,60 +217,6 @@ function AddSection() {
     <AddSectionIcon
       style={{ color: theme.palette.secondary.main, fontSize: 45 }}
     />
-  );
-}
-
-function AddASection(e) {
-  const classes = useStyles();
-  const [anchorEl, setAnchorEl] = React.useState(null);
-
-  const open = Boolean(anchorEl);
-  const id = open ? "simple-popover" : undefined;
-  const handleClick = event => {
-    setAnchorEl(event.currentTarget);
-  };
-
-  const handleClose = () => {
-    setAnchorEl(null);
-  };
-  return (
-    <>
-      <Popover
-        id={id}
-        open={open}
-        anchorEl={anchorEl}
-        onClose={handleClose}
-        anchorOrigin={{
-          vertical: "bottom",
-          horizontal: "left"
-        }}
-        transformOrigin={{
-          vertical: "top",
-          horizontal: "left"
-        }}
-        classes={{ paper: classes.popover }}
-      >
-        <Box m={3} display="flex" flexDirection="column">
-          <Typography>Add section</Typography>
-          <Input placeholder="Section Name" classes={{ root: classes.input }} />
-          <Box display="flex" justifyContent="flex-end" mt={2}>
-            <Button
-              color="secondary"
-              variant="contained"
-              className={classes.noBoxShadow}
-            >
-              Add
-            </Button>
-            <Button
-              classes={{ label: classes.buttonLabel }}
-              onClick={() => handleClose()}
-            >
-              Cancel
-            </Button>
-          </Box>
-        </Box>
-      </Popover>
-    </>
   );
 }
 
